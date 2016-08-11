@@ -1,1 +1,1 @@
-Welcome to the BSPWM tutorial. This will hopefully get you all set up and running in bspwm in no time.
+TODO
