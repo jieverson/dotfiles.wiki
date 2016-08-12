@@ -231,7 +231,7 @@ $ sudo pacman -S gcc make wget tar tmux
 Xorg is the most popular display server among Linux users. Xorg can be installed with the `xorg-server` package.
 Additionally, you can install this packages too: `xorg-server-utils` and `xorg-apps`.
 ```
-$ sudo pacman -S xorg-server
+$ sudo pacman -S xorg-server xorg-server-utils
 ```
 
 ### Driver installation
@@ -243,15 +243,30 @@ Then install an appropriate driver. You can search the package database for a co
 ```
 $ pacman -Ss xf86-video
 ```
-**Note:** _If arch is been installed in a VM, make sure you install the guest packages (eg. `virtualbox-guest-utils` for VirtualBox)_
+
+### VirtualBox Settings
+**Skip** this if arch is not installed in a VM.
+```
+$ sudo pacman -S virtualbox-guest-utils
+$ sudo modprobe -a vboxguest vboxsf vboxvideo
+```
 
 ### Window Manager: BSPWM
-_bspwm_ is a tiling window manager. Install `bspwm`, `sxhkd` and `xorg-xinit`:
+_bspwm_ is a tiling window manager. Install `bspwm`, `sxhkd`, `xorg-xinit` and a terminal emulator (like `rxvt-unicode`):
 ```
-$ sudo pacman -S bspwm sxhkd xorg-xinit
+$ sudo pacman -S bspwm sxhkd xorg-xinit rxvt-unicode
 ```
-To start bspwm on login, add the following to `~/.xinitrc`
+We will be getting default config files from the Github.
 ```
-sxhkd &
+$ mkdir ~/.config
+$ echo export XDG_CONFIG_HOME="$HOME/.config" >> ~/.zshrc
+$ mkdir ~/.config/bspwm
+$ cp /usr/share/doc/bspwm/examples/bspwmrc ~/.config/bspwm/
+$ mkdir ~/.config/sxhkd
+$ cp /usr/share/doc/bspwm/examples/sxhkdrc ~/.config/sxhkd/
+$ chmod +x ~/.config/bspwm/bspwmrc
+```
+Look at `~/.config/sxhkd/sxhkdrc` and learn the key bindings. To start bspwm on login, add the following to `~/.xinitrc`
+```
 exec bspwm
 ```
