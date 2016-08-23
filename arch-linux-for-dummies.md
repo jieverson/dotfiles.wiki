@@ -22,6 +22,7 @@ Make sure your internet connection is working (it probably should):
 # ping google.com
 ```
 If no connection is available, see [Network configuration](https://wiki.archlinux.org/index.php/Network_configuration).
+You can also use the `wifi-menu` command to connect to WiFi.
 
 Make sure your system clock is accurate:
 ```
