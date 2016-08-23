@@ -39,7 +39,7 @@ Identify the devices where the new system will be installed:
 
 Let's start partitioning our device (eg. sda, sdb, etc...):
 ```
-# parted /dev/sd**x**
+# parted /dev/sdx
 ```
 If you run a `print`, you will see the partition label is not defined. Let's set the partition label to gpt:
 ```
@@ -61,32 +61,32 @@ You can `print` again to check if your partition table is ok. Exit from parted w
 ### Formatting
 You need to format each of your partitions, except for swap. All available partitions on device can be listed with the following command:
 ```
-# lsblk /dev/sd**x**
+# lsblk /dev/sdx
 ```
 Format the boot partition to fat32:
 ```
-# mkfs.fat -F32 /dev/sd**x**1
+# mkfs.fat -F32 /dev/sdx1
 ```
 Set up swap partition:
 ```
-# mkswap /dev/sd**x**2
-# swapon /dev/sd**x**2
+# mkswap /dev/sdx2
+# swapon /dev/sdx2
 ```
 Then, format your data partition:
 ```
-# mkfs.ext4 /dev/sd**x**3
+# mkfs.ext4 /dev/sdx3
 ```
 If you want, you can check your partitions with `lsblk` again.
 
 ### Mount the partitions
 Mount the root partition to the _/mnt_ directory of the live system:
 ```
-# mount /dev/sd**x**3 /mnt
+# mount /dev/sdx3 /mnt
 ```
 Now, mount the boot partition:
 ```
 # mkdir /mnt/boot
-# mount /dev/sd**x**1 /mnt/boot
+# mount /dev/sdx1 /mnt/boot
 ```
 
 ### Installation
