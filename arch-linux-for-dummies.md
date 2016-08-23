@@ -110,6 +110,10 @@ Uncomment `en_US.UTF-8 UTF-8` in `/etc/locale.gen`, save and quit the file, and 
 ```
 # locale-gen
 ```
+Now set system locale:
+```
+# echo LANG=en_US.UTF-8 > /etc/locale.conf
+```
 Select a time zone:
 ```
 # tzselect
