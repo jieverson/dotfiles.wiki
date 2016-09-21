@@ -166,6 +166,8 @@ Set the hostname by adding an entry to /etc/hostname, where **MY_HOSTNAME** is t
 ```
 # echo MY_HOSTNAME > /etc/hostname
 ```
+
+#### old way [deprecated]
 Run `ip link` to find your ethernet interface name (it should starts with `en`, eg. `enp0s25`).
 ```
 # ip link
@@ -181,6 +183,12 @@ For wireless, install the `iw`, `wpa_supplicant` and `dialog` packages:
 Additional [firmware packages](https://wiki.archlinux.org/index.php/Wireless_network_configuration#Installing_driver.2Ffirmware) may also be required.
 See [Wireless Management](https://wiki.archlinux.org/index.php/Wireless_network_configuration#Wireless_management) for other available methods.
 
+#### better way
+```
+# pacman -S networkmanager
+# systemctl enable NetworkManager.service
+# nmtui-connect
+```
 ### Change root password and reboot
 Set the root password with:
 ```
